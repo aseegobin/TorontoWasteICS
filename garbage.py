@@ -47,12 +47,12 @@ def proc_sched(sched):
                 item = {k.replace(' ', ''): v for k, v in record.items()}
                 # Sometimes there are spaces in the calendar types.
                 # These are the [Tuesday1,Tuesday2,Wednesday1...]
-                cal_type = item["Schedule"].replace(" ","")
+                cal_type = item["Calendar"].replace(" ","")
                 if cal_type not in cal:
                         cal[cal_type]={}
-                # For each collection schedule we want generate a dict using CollectionDate as the key
+                # For each collection schedule we want generate a dict using WeekStarting as the key
                 # The value is the string representation of what will be picked up on that date
-                cal[cal_type].update({item["CollectionDate"] :gen_pickup(item)})
+                cal[cal_type].update({ item["WeekStarting"]: gen_pickup(item) })
         return cal
 
 # Query the Toronto Open Data API and get the garbage collection schedule for the given year.
@@ -118,7 +118,7 @@ def create_ics(cal, year_folder_path):
 # Generate the list of what is picked up on the collection date
 def gen_pickup(list_val):
         list_pickup = list()
-        if list_val["Organics"] != '0':
+        if list_val["GreenBin"] != '0':
                 list_pickup.append("Green Bin")
         if list_val["Garbage"] != '0':
                 list_pickup.append("Garbage")        

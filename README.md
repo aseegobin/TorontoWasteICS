@@ -21,4 +21,4 @@ If you don't want to run it by code and generate the files yourself, you can dow
 
 Use your address to confirm you have the correct schedule: https://www.toronto.ca/services-payments/recycling-organics-garbage/houses/collection-schedule/
 
-Also using the district lookup you can cross reference for the correct `.ics` file to use: https://www.toronto.ca/services-payments/recycling-organics-garbage/houses/collection-schedule/2022-curbside-collection-maps/
+Also using the district lookup you can cross reference for the correct `.ics` file to use: https://www.toronto.ca/services-payments/recycling-organics-garbage/houses/collection-schedule/2025-curbside-collection-map-schedules/

@@ -96,7 +96,8 @@ def create_ics(cal, year_folder_path):
                 c = Calendar()
                 for date in cal[cal_type]:
                         e = Event()
-                        date_obj = datetime.strptime(date,'%Y-%m-%d')
+                        # In 2026 they updated the timeformat to be MM/DD/YY instead of YYYY-MM-DD
+                        date_obj = datetime.strptime(date,"%m/%d/%y")
                         e.begin = date_obj
                         e.name = "TOWaste - " + cal[cal_type][date]
                         e.description = "Pickup for: " + cal[cal_type][date]
@@ -120,10 +121,15 @@ def gen_pickup(list_val):
         list_pickup = list()
         if list_val["GreenBin"] != '0':
                 list_pickup.append("Green Bin")
+
+        # For 2026 the City of Toronto doesn't manage recycling pickup
+        # so it isn't present in the dataset. We can always assume recycling
+        # is alternating weeks with garbage.
         if list_val["Garbage"] != '0':
-                list_pickup.append("Garbage")        
-        if list_val["Recycling"] != '0':
+                list_pickup.append("Garbage")
+        else:
                 list_pickup.append("Recycling")
+
         if list_val["YardWaste"] != '0':
                 list_pickup.append("Yard Waste")
         if list_val["ChristmasTree"] != '0':
